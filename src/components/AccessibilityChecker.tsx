@@ -55,7 +55,7 @@ function ColorSwatch({ color, onChange, label }: { color: string; onChange?: (c:
   );
 }
 
-export function AccessibilityChecker({ palette, highlightedPair, onPairSelect, onColorOverride, colorOverrides }: Props) {
+export function AccessibilityChecker({ palette, highlightedPair, onPairSelect, onColorOverride, colorOverrides, onApplyToPalette, onApplyAll }: Props) {
   const basePairs = getAccessibilityPairs(palette);
 
   // Apply overrides
