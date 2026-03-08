@@ -125,7 +125,35 @@ function makeHex(base: HSL, hShift: number, sShift: number, lShift: number): str
   return hslToHex(adjustHSL(base, hShift, sShift, lShift));
 }
 
-export function generatePalette(baseHex: string, darkMode = false): StorylinePalette {
+function makeGradient(from: string, to: string, angle: number): GradientDef {
+  return { from, to, angle, css: `linear-gradient(${angle}deg, ${from}, ${to})` };
+}
+
+function generateButtonGradients(
+  baseColor: string,
+  secondColor: string,
+  angle: number,
+  darkMode: boolean
+): Pick<ButtonStates, 'gradient' | 'gradientHover' | 'gradientPressed' | 'gradientDisabled'> {
+  const baseHsl = hexToHSL(baseColor);
+  const secHsl = hexToHSL(secondColor);
+
+  const hoverFrom = hslToHex(adjustHSL(baseHsl, 0, 5, darkMode ? 5 : -5));
+  const hoverTo = hslToHex(adjustHSL(secHsl, 0, 5, darkMode ? 5 : -5));
+  const pressedFrom = hslToHex(adjustHSL(baseHsl, 0, 5, darkMode ? -5 : -12));
+  const pressedTo = hslToHex(adjustHSL(secHsl, 0, 5, darkMode ? -5 : -12));
+  const disabledFrom = hslToHex(adjustHSL(baseHsl, 0, -35, darkMode ? -10 : 20));
+  const disabledTo = hslToHex(adjustHSL(secHsl, 0, -35, darkMode ? -10 : 20));
+
+  return {
+    gradient: makeGradient(baseColor, secondColor, angle),
+    gradientHover: makeGradient(hoverFrom, hoverTo, angle),
+    gradientPressed: makeGradient(pressedFrom, pressedTo, angle),
+    gradientDisabled: makeGradient(disabledFrom, disabledTo, angle),
+  };
+}
+
+export function generatePalette(baseHex: string, darkMode = false, gradientConfig?: GradientConfig): StorylinePalette {
   const base = hexToHSL(baseHex);
 
   const primary: ColorSwatch = {
@@ -185,6 +213,23 @@ export function generatePalette(baseHex: string, darkMode = false): StorylinePal
     pressed: makeHex(base, 120, 15, darkMode ? -10 : -15),
     disabled: makeHex(base, 120, -30, darkMode ? -10 : 25),
   };
+
+  // Apply gradients if enabled
+  if (gradientConfig?.enabled) {
+    const angle = gradientConfig.angle;
+
+    const nextFrom = gradientConfig.customFrom || navNext.default;
+    const nextTo = gradientConfig.customTo || makeHex(hexToHSL(navNext.default), 30, 10, 8);
+    Object.assign(navNext, generateButtonGradients(nextFrom, nextTo, angle, darkMode));
+
+    const prevFrom = gradientConfig.customFrom || navPrev.default;
+    const prevTo = gradientConfig.customTo || makeHex(hexToHSL(navPrev.default), 20, 5, 8);
+    Object.assign(navPrev, generateButtonGradients(prevFrom, prevTo, angle, darkMode));
+
+    const submitFrom = gradientConfig.customFrom || navSubmit.default;
+    const submitTo = gradientConfig.customTo || makeHex(hexToHSL(navSubmit.default), 20, 10, 8);
+    Object.assign(navSubmit, generateButtonGradients(submitFrom, submitTo, angle, darkMode));
+  }
 
   return {
     primary,
