@@ -208,7 +208,15 @@ export function CoursePreview({ palette, onColorClick, highlightedPair }: Course
         {showSubmit && <SubmitModal palette={palette} onClose={() => setShowSubmit(false)} />}
 
         {/* Header */}
-        <div className="px-6 py-4 flex items-center justify-between" style={{ backgroundColor: palette.primary.hex }}>
+        <div
+          className="px-6 py-4 flex items-center justify-between cursor-pointer transition-all hover:opacity-90"
+          style={{
+            backgroundColor: palette.primary.hex,
+            ...(highlightedPair === 'white-primary' ? { outline: '2px solid', outlineColor: palette.accent.hex, outlineOffset: '-2px' } : {}),
+          }}
+          onClick={() => onColorClick?.('white-primary')}
+          title="Click to check: Light Text on Primary"
+        >
           <span className="text-sm font-semibold" style={{ color: '#FFFFFF' }}>
             Module 1: {slideNames[currentSlide]}
           </span>
