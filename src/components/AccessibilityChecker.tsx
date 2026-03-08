@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 import { StorylinePalette, contrastRatio, wcagLevel } from '@/lib/colorEngine';
-import { Check, X, AlertTriangle, Pipette } from 'lucide-react';
+import { Check, X, AlertTriangle, Pipette, Undo2 } from 'lucide-react';
 
 export interface AccessibilityPair {
   id: string;
