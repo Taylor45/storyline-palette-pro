@@ -143,9 +143,40 @@ export function AccessibilityChecker({ palette, highlightedPair, onPairSelect, o
                   {result.level}
                 </span>
                 {result.pass ? (
-                  result.level === 'AA Large' ? <AlertTriangle className="w-4 h-4 text-warning" /> : <Check className="w-4 h-4 text-success" />
+                  result.level === 'AA Large' ? (
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <AlertTriangle className="w-4 h-4 text-warning cursor-help" />
+                      </TooltipTrigger>
+                      <TooltipContent side="top" className="max-w-xs text-xs p-3 space-y-1">
+                        <p className="font-semibold">AA Large Text Only</p>
+                        <p>Contrast ratio {ratio.toFixed(1)}:1 meets WCAG 2.1 AA for large text (18px+ bold or 24px+ regular) but not for normal body text. Consider increasing contrast for smaller text.</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  ) : (
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Check className="w-4 h-4 text-success cursor-help" />
+                      </TooltipTrigger>
+                      <TooltipContent side="top" className="max-w-xs text-xs p-3 space-y-1">
+                        <p className="font-semibold">{result.level === 'AAA' ? 'AAA — Excellent' : 'AA — Good'}</p>
+                        <p>{result.level === 'AAA'
+                          ? `Contrast ratio ${ratio.toFixed(1)}:1 exceeds the highest WCAG 2.1 standard (7:1). Excellent readability for all users including those with low vision.`
+                          : `Contrast ratio ${ratio.toFixed(1)}:1 meets WCAG 2.1 AA (4.5:1) for normal text. Readable for most users including those with moderate visual impairments.`
+                        }</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  )
                 ) : (
-                  <X className="w-4 h-4 text-destructive" />
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <X className="w-4 h-4 text-destructive cursor-help" />
+                    </TooltipTrigger>
+                    <TooltipContent side="top" className="max-w-xs text-xs p-3 space-y-1">
+                      <p className="font-semibold">Fails WCAG Requirements</p>
+                      <p>Contrast ratio {ratio.toFixed(1)}:1 is below the minimum 3:1 threshold. Text will be difficult to read for users with visual impairments. Increase the difference between foreground and background colors.</p>
+                    </TooltipContent>
+                  </Tooltip>
                 )}
                 {isOverridden && result.pass && onApplyToPalette && (
                   <button
