@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { StorylinePalette, contrastRatio, wcagLevel } from '@/lib/colorEngine';
 import { Check, X, AlertTriangle, Pipette, Undo2 } from 'lucide-react';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 export interface AccessibilityPair {
   id: string;
