@@ -76,14 +76,25 @@ export function AccessibilityChecker({ palette, highlightedPair, onPairSelect, o
     <div>
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-lg font-display font-bold text-foreground">Accessibility Check</h2>
-        {hasOverrides && (
-          <button
-            className="text-xs text-muted-foreground hover:text-foreground transition-colors underline"
-            onClick={() => onColorOverride?.('__reset', 'fg', '')}
-          >
-            Reset all
-          </button>
-        )}
+        <div className="flex items-center gap-2">
+          {onUndo && (
+            <button
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1 border border-border rounded-md px-2 py-1 hover:bg-muted"
+              onClick={onUndo}
+              title="Undo last applied color"
+            >
+              <Undo2 className="w-3 h-3" /> Undo
+            </button>
+          )}
+          {hasOverrides && (
+            <button
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors underline"
+              onClick={() => onColorOverride?.('__reset', 'fg', '')}
+            >
+              Reset all
+            </button>
+          )}
+        </div>
       </div>
       <div className="bg-card border border-border rounded-lg divide-y divide-border">
         {pairs.map((p, idx) => {
