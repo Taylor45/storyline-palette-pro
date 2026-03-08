@@ -86,9 +86,6 @@ const Index = () => {
       </main>
 
       <footer className="border-t border-border py-6 mt-12">
-        <p className="text-center text-xs text-muted-foreground mb-1">
-          © {new Date().getFullYear()} Bruce Mabasa
-        </p>
         <p className="text-center text-xs text-muted-foreground">
           © {new Date().getFullYear()} Bruce Mabasa
         </p>
