@@ -6,11 +6,14 @@ import { ButtonStatesDisplay } from '@/components/ButtonStatesDisplay';
 import { AccessibilityChecker } from '@/components/AccessibilityChecker';
 import { CoursePreview } from '@/components/CoursePreview';
 import { ExportPanel } from '@/components/ExportPanel';
-import { Palette } from 'lucide-react';
+import { Palette, Sun, Moon } from 'lucide-react';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 
 const Index = () => {
   const [baseColor, setBaseColor] = useState('#2563EB');
-  const palette = generatePalette(baseColor);
+  const [darkMode, setDarkMode] = useState(false);
+  const palette = generatePalette(baseColor, darkMode);
 
   return (
     <div className="min-h-screen bg-background">
