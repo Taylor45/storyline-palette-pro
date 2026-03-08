@@ -1,5 +1,10 @@
-import { StorylinePalette } from '@/lib/colorEngine';
+import { StorylinePalette, hexToHSL } from '@/lib/colorEngine';
 import { ChevronLeft, ChevronRight, Send } from 'lucide-react';
+
+function textColorFor(bgHex: string): string {
+  const { l } = hexToHSL(bgHex);
+  return l < 50 ? '#FFFFFF' : '#1a1a2e';
+}
 
 export function CoursePreview({ palette }: { palette: StorylinePalette }) {
   return (
