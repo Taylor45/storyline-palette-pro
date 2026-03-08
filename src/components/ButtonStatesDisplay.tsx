@@ -1,4 +1,9 @@
-import { ButtonStates } from '@/lib/colorEngine';
+import { ButtonStates, hexToHSL } from '@/lib/colorEngine';
+
+function textColorFor(bgHex: string): string {
+  const { l } = hexToHSL(bgHex);
+  return l < 50 ? '#FFFFFF' : '#1a1a2e';
+}
 
 function StateRow({ label, states }: { label: string; states: ButtonStates }) {
   const stateNames = ['default', 'hover', 'pressed', 'disabled'] as const;
@@ -12,7 +17,7 @@ function StateRow({ label, states }: { label: string; states: ButtonStates }) {
               className="h-10 rounded-md flex items-center justify-center text-xs font-medium shadow-sm"
               style={{
                 backgroundColor: states[s],
-                color: '#fff',
+                color: textColorFor(states[s]),
                 opacity: s === 'disabled' ? 0.6 : 1,
               }}
             >
