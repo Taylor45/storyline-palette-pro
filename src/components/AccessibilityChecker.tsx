@@ -148,7 +148,7 @@ export function AccessibilityChecker({ palette, highlightedPair, onPairSelect, o
                       <TooltipTrigger asChild>
                         <AlertTriangle className="w-4 h-4 text-warning cursor-help" />
                       </TooltipTrigger>
-                      <TooltipContent side="top" className="max-w-xs text-xs p-3 space-y-1">
+                      <TooltipContent side="top" className="max-w-xs text-xs p-3 space-y-1 shadow-lg shadow-black/20 border border-border">
                         <p className="font-semibold">AA Large Text Only</p>
                         <p>Contrast ratio {ratio.toFixed(1)}:1 meets WCAG 2.1 AA for large text (18px+ bold or 24px+ regular) but not for normal body text. Consider increasing contrast for smaller text.</p>
                       </TooltipContent>
