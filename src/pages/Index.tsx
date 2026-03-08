@@ -112,7 +112,7 @@ const Index = () => {
           </section>
           <div className="space-y-8">
             <section>
-              <AccessibilityChecker palette={palette} />
+              <AccessibilityChecker palette={palette} highlightedPair={highlightedPair} onPairSelect={handleColorPairClick} />
             </section>
             <section>
               <ExportPanel palette={palette} />
