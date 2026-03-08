@@ -33,6 +33,11 @@ const Index = () => {
     angle: 135,
   });
   const [lockedColors, setLockedColors] = useState<Record<string, string>>({});
+  const [highlightedPair, setHighlightedPair] = useState<string | null>(null);
+
+  const handleColorPairClick = (pairId: string) => {
+    setHighlightedPair(prev => prev === pairId ? null : pairId);
+  };
 
   const rawPalette = generatePalette(baseColor, darkMode, gradientConfig);
   const palette = applyLocks(rawPalette, lockedColors);
