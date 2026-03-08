@@ -1,0 +1,4 @@
+project_id = "prrcsxmjxkzweezjjmwe"
+
+[functions.refine-palette]
+verify_jwt = false

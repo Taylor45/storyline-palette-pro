@@ -8,6 +8,7 @@ import { CoursePreview } from '@/components/CoursePreview';
 import { ExportPanel } from '@/components/ExportPanel';
 import { GradientCustomizer } from '@/components/GradientCustomizer';
 import { UxTip } from '@/components/UxTip';
+import { RefineWithAI } from '@/components/RefineWithAI';
 import { Palette, Sun, Moon } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
@@ -181,6 +182,16 @@ const Index = () => {
         <div className="grid lg:grid-cols-2 gap-8">
           <section>
             <CoursePreview palette={palette} onColorClick={handleColorPairClick} highlightedPair={highlightedPair} />
+            <div className="mt-4">
+              <RefineWithAI
+                palette={palette}
+                baseColor={baseColor}
+                darkMode={darkMode}
+                onApplySuggestion={(colors) => {
+                  setLockedColors(prev => ({ ...prev, ...colors }));
+                }}
+              />
+            </div>
           </section>
           <div className="space-y-8">
             <section>
