@@ -66,6 +66,10 @@ export function AccessibilityChecker({ palette, highlightedPair, onPairSelect, o
   }));
 
   const hasOverrides = colorOverrides && Object.keys(colorOverrides).length > 0;
+  const passingOverrides = hasOverrides ? Object.entries(colorOverrides).filter(([id]) => {
+    const p = pairs.find(pair => pair.id === id);
+    return p && wcagLevel(contrastRatio(p.fg, p.bg)).pass;
+  }) : [];
 
   return (
     <div>
