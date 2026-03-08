@@ -176,7 +176,7 @@ const Index = () => {
 
         {/* Button States */}
         <section>
-          <ButtonStatesDisplay palette={palette} />
+          <ButtonStatesDisplay palette={palette} baseColor={baseColor} darkMode={darkMode} />
         </section>
 
         {/* Two Column: Preview + Accessibility */}
