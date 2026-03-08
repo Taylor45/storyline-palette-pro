@@ -201,6 +201,18 @@ const Index = () => {
             <section>
               <ExportPanel palette={palette} />
             </section>
+            <section>
+              <SavedPalettes
+                palette={palette}
+                baseColor={baseColor}
+                darkMode={darkMode}
+                onLoadPalette={(colors, bc, dm) => {
+                  setBaseColor(bc);
+                  setDarkMode(dm);
+                  setLockedColors(colors);
+                }}
+              />
+            </section>
           </div>
         </div>
       </main>
