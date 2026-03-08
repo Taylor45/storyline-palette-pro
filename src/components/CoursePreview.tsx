@@ -162,7 +162,13 @@ function SubmitModal({ palette, onClose }: { palette: StorylinePalette; onClose:
   );
 }
 
-export function CoursePreview({ palette }: { palette: StorylinePalette }) {
+interface CoursePreviewProps {
+  palette: StorylinePalette;
+  onColorClick?: (pairId: string) => void;
+  highlightedPair?: string | null;
+}
+
+export function CoursePreview({ palette, onColorClick, highlightedPair }: CoursePreviewProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [showSubmit, setShowSubmit] = useState(false);
   const [hoveredBtn, setHoveredBtn] = useState<string | null>(null);
