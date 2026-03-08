@@ -134,6 +134,16 @@ export function AccessibilityChecker({ palette, highlightedPair, onPairSelect, o
                 ) : (
                   <X className="w-4 h-4 text-destructive" />
                 )}
+                {isOverridden && result.pass && onApplyToPalette && (
+                  <button
+                    className="text-xs px-2 py-0.5 rounded-md font-medium transition-all hover:opacity-80"
+                    style={{ backgroundColor: pairs.find(pp => pp.id === p.id)?.bg, color: pairs.find(pp => pp.id === p.id)?.fg || '#fff' }}
+                    onClick={(e) => { e.stopPropagation(); onApplyToPalette(p.id); }}
+                    title="Apply this color to the main palette"
+                  >
+                    Apply
+                  </button>
+                )}
               </div>
             </div>
           );
