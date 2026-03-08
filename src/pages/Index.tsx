@@ -34,9 +34,21 @@ const Index = () => {
   });
   const [lockedColors, setLockedColors] = useState<Record<string, string>>({});
   const [highlightedPair, setHighlightedPair] = useState<string | null>(null);
+  const [colorOverrides, setColorOverrides] = useState<Record<string, { fg?: string; bg?: string }>>({});
 
   const handleColorPairClick = (pairId: string) => {
     setHighlightedPair(prev => prev === pairId ? null : pairId);
+  };
+
+  const handleColorOverride = (pairId: string, type: 'fg' | 'bg', color: string) => {
+    if (pairId === '__reset') {
+      setColorOverrides({});
+      return;
+    }
+    setColorOverrides(prev => ({
+      ...prev,
+      [pairId]: { ...prev[pairId], [type]: color },
+    }));
   };
 
   const rawPalette = generatePalette(baseColor, darkMode, gradientConfig);
@@ -112,7 +124,7 @@ const Index = () => {
           </section>
           <div className="space-y-8">
             <section>
-              <AccessibilityChecker palette={palette} highlightedPair={highlightedPair} onPairSelect={handleColorPairClick} />
+              <AccessibilityChecker palette={palette} highlightedPair={highlightedPair} onPairSelect={handleColorPairClick} onColorOverride={handleColorOverride} colorOverrides={colorOverrides} />
             </section>
             <section>
               <ExportPanel palette={palette} />

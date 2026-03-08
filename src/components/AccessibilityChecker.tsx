@@ -1,5 +1,6 @@
+import { useState, useRef } from 'react';
 import { StorylinePalette, contrastRatio, wcagLevel } from '@/lib/colorEngine';
-import { Check, X, AlertTriangle } from 'lucide-react';
+import { Check, X, AlertTriangle, Pipette } from 'lucide-react';
 
 export interface AccessibilityPair {
   id: string;
@@ -23,35 +24,95 @@ interface Props {
   palette: StorylinePalette;
   highlightedPair?: string | null;
   onPairSelect?: (id: string | null) => void;
+  onColorOverride?: (pairId: string, type: 'fg' | 'bg', color: string) => void;
+  colorOverrides?: Record<string, { fg?: string; bg?: string }>;
 }
 
-export function AccessibilityChecker({ palette, highlightedPair, onPairSelect }: Props) {
-  const pairs = getAccessibilityPairs(palette);
+function ColorSwatch({ color, onChange, label }: { color: string; onChange?: (c: string) => void; label: string }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  return (
+    <div className="relative group">
+      <div
+        className="w-6 h-6 rounded border border-border cursor-pointer transition-all hover:scale-110 hover:shadow-md"
+        style={{ backgroundColor: color }}
+        onClick={() => inputRef.current?.click()}
+        title={`${label}: ${color} — click to change`}
+      />
+      {onChange && (
+        <input
+          ref={inputRef}
+          type="color"
+          value={color}
+          onChange={(e) => onChange(e.target.value)}
+          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+        />
+      )}
+      <Pipette className="w-2.5 h-2.5 absolute -bottom-0.5 -right-0.5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+    </div>
+  );
+}
+
+export function AccessibilityChecker({ palette, highlightedPair, onPairSelect, onColorOverride, colorOverrides }: Props) {
+  const basePairs = getAccessibilityPairs(palette);
+
+  // Apply overrides
+  const pairs = basePairs.map(p => ({
+    ...p,
+    fg: colorOverrides?.[p.id]?.fg || p.fg,
+    bg: colorOverrides?.[p.id]?.bg || p.bg,
+  }));
+
+  const hasOverrides = colorOverrides && Object.keys(colorOverrides).length > 0;
 
   return (
     <div>
-      <h2 className="text-lg font-display font-bold text-foreground mb-4">Accessibility Check</h2>
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-lg font-display font-bold text-foreground">Accessibility Check</h2>
+        {hasOverrides && (
+          <button
+            className="text-xs text-muted-foreground hover:text-foreground transition-colors underline"
+            onClick={() => onColorOverride?.('__reset', 'fg', '')}
+          >
+            Reset all
+          </button>
+        )}
+      </div>
       <div className="bg-card border border-border rounded-lg divide-y divide-border">
-        {pairs.map(p => {
+        {pairs.map((p, idx) => {
           const ratio = contrastRatio(p.fg, p.bg);
           const result = wcagLevel(ratio);
           const isHighlighted = highlightedPair === p.id;
+          const isOverridden = colorOverrides?.[p.id]?.fg || colorOverrides?.[p.id]?.bg;
           return (
             <div
               key={p.id}
-              className="flex items-center justify-between px-4 py-3 animate-fade-in cursor-pointer transition-all"
+              className="flex items-center justify-between px-4 py-3 animate-fade-in transition-all"
               style={{
                 backgroundColor: isHighlighted ? `${p.bg}20` : undefined,
                 boxShadow: isHighlighted ? `inset 3px 0 0 ${p.fg}` : undefined,
               }}
-              onClick={() => onPairSelect?.(isHighlighted ? null : p.id)}
             >
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-1">
-                  <div className="w-6 h-6 rounded border border-border" style={{ backgroundColor: p.bg }} />
-                  <div className="w-6 h-6 rounded border border-border" style={{ backgroundColor: p.fg }} />
+                  <ColorSwatch
+                    color={p.bg}
+                    label="Background"
+                    onChange={(c) => onColorOverride?.(p.id, 'bg', c)}
+                  />
+                  <ColorSwatch
+                    color={p.fg}
+                    label="Foreground"
+                    onChange={(c) => onColorOverride?.(p.id, 'fg', c)}
+                  />
                 </div>
-                <span className={`text-sm ${isHighlighted ? 'font-semibold' : ''} text-card-foreground`}>{p.label}</span>
+                <button
+                  className={`text-sm text-left ${isHighlighted ? 'font-semibold' : ''} text-card-foreground hover:underline cursor-pointer`}
+                  onClick={() => onPairSelect?.(isHighlighted ? null : p.id)}
+                >
+                  {p.label}
+                  {isOverridden && <span className="ml-1 text-xs text-muted-foreground">(edited)</span>}
+                </button>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-mono text-muted-foreground">{ratio.toFixed(1)}:1</span>
@@ -72,11 +133,9 @@ export function AccessibilityChecker({ palette, highlightedPair, onPairSelect }:
           );
         })}
       </div>
-      {highlightedPair && (
-        <p className="text-xs text-muted-foreground mt-2 animate-fade-in">
-          🔗 Synced with preview — click an element in the course preview or here to inspect contrast.
-        </p>
-      )}
+      <p className="text-xs text-muted-foreground mt-2">
+        🎨 Click any color swatch to test alternative colors. {highlightedPair && '🔗 Synced with course preview.'}
+      </p>
     </div>
   );
 }
