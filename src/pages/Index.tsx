@@ -1,12 +1,71 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from 'react';
+import { generatePalette } from '@/lib/colorEngine';
+import { ColorPicker } from '@/components/ColorPicker';
+import { PaletteDisplay } from '@/components/PaletteDisplay';
+import { ButtonStatesDisplay } from '@/components/ButtonStatesDisplay';
+import { AccessibilityChecker } from '@/components/AccessibilityChecker';
+import { CoursePreview } from '@/components/CoursePreview';
+import { ExportPanel } from '@/components/ExportPanel';
+import { Palette } from 'lucide-react';
 
 const Index = () => {
+  const [baseColor, setBaseColor] = useState('#2563EB');
+  const palette = generatePalette(baseColor);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="border-b border-border bg-card">
+        <div className="container max-w-6xl mx-auto px-4 py-5 flex items-center gap-3">
+          <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+            <Palette className="w-5 h-5 text-primary-foreground" />
+          </div>
+          <div>
+            <h1 className="text-xl font-display font-bold text-foreground">Storyline Color Theme Generator</h1>
+            <p className="text-sm text-muted-foreground">Generate complete eLearning color systems from a single brand color</p>
+          </div>
+        </div>
+      </header>
+
+      <main className="container max-w-6xl mx-auto px-4 py-8 space-y-8">
+        {/* Color Picker Section */}
+        <section className="bg-card border border-border rounded-lg p-6">
+          <h2 className="text-lg font-display font-bold text-foreground mb-1">Choose Your Brand Color</h2>
+          <p className="text-sm text-muted-foreground mb-4">Pick a primary color or enter a HEX code to generate your complete theme.</p>
+          <ColorPicker color={baseColor} onChange={setBaseColor} />
+        </section>
+
+        {/* Palette */}
+        <section>
+          <PaletteDisplay palette={palette} />
+        </section>
+
+        {/* Button States */}
+        <section>
+          <ButtonStatesDisplay palette={palette} />
+        </section>
+
+        {/* Two Column: Preview + Accessibility */}
+        <div className="grid lg:grid-cols-2 gap-8">
+          <section>
+            <CoursePreview palette={palette} />
+          </section>
+          <div className="space-y-8">
+            <section>
+              <AccessibilityChecker palette={palette} />
+            </section>
+            <section>
+              <ExportPanel palette={palette} />
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer className="border-t border-border py-6 mt-12">
+        <p className="text-center text-xs text-muted-foreground">
+          Storyline Color Theme Generator — Designed for eLearning professionals
+        </p>
+      </footer>
     </div>
   );
 };

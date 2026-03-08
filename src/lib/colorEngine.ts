@@ -1,0 +1,222 @@
+// Color conversion and palette generation utilities
+
+export interface HSL {
+  h: number;
+  s: number;
+  l: number;
+}
+
+export interface RGB {
+  r: number;
+  g: number;
+  b: number;
+}
+
+export interface ColorSwatch {
+  name: string;
+  hex: string;
+  hsl: HSL;
+  usage: string;
+}
+
+export interface ButtonStates {
+  default: string;
+  hover: string;
+  pressed: string;
+  disabled: string;
+}
+
+export interface StorylinePalette {
+  primary: ColorSwatch;
+  secondary: ColorSwatch;
+  accent: ColorSwatch;
+  background: ColorSwatch;
+  surface: ColorSwatch;
+  text: ColorSwatch;
+  textLight: ColorSwatch;
+  navNext: ButtonStates;
+  navPrev: ButtonStates;
+  navSubmit: ButtonStates;
+  progressBar: string;
+  progressTrack: string;
+  highlight: string;
+}
+
+export function hexToHSL(hex: string): HSL {
+  hex = hex.replace('#', '');
+  const r = parseInt(hex.substring(0, 2), 16) / 255;
+  const g = parseInt(hex.substring(2, 4), 16) / 255;
+  const b = parseInt(hex.substring(4, 6), 16) / 255;
+
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  let h = 0, s = 0;
+  const l = (max + min) / 2;
+
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+      case g: h = ((b - r) / d + 2) / 6; break;
+      case b: h = ((r - g) / d + 4) / 6; break;
+    }
+  }
+
+  return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+}
+
+export function hslToHex(hsl: HSL): string {
+  const { h, s, l } = hsl;
+  const sN = s / 100;
+  const lN = l / 100;
+  const c = (1 - Math.abs(2 * lN - 1)) * sN;
+  const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+  const m = lN - c / 2;
+  let r = 0, g = 0, b = 0;
+
+  if (h < 60) { r = c; g = x; }
+  else if (h < 120) { r = x; g = c; }
+  else if (h < 180) { g = c; b = x; }
+  else if (h < 240) { g = x; b = c; }
+  else if (h < 300) { r = x; b = c; }
+  else { r = c; b = x; }
+
+  const toHex = (n: number) => Math.round((n + m) * 255).toString(16).padStart(2, '0');
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+export function hexToRGB(hex: string): RGB {
+  hex = hex.replace('#', '');
+  return {
+    r: parseInt(hex.substring(0, 2), 16),
+    g: parseInt(hex.substring(2, 4), 16),
+    b: parseInt(hex.substring(4, 6), 16),
+  };
+}
+
+function adjustHSL(base: HSL, hShift: number, sShift: number, lShift: number): HSL {
+  return {
+    h: (base.h + hShift + 360) % 360,
+    s: Math.max(0, Math.min(100, base.s + sShift)),
+    l: Math.max(0, Math.min(100, base.l + lShift)),
+  };
+}
+
+function makeHex(base: HSL, hShift: number, sShift: number, lShift: number): string {
+  return hslToHex(adjustHSL(base, hShift, sShift, lShift));
+}
+
+export function generatePalette(baseHex: string): StorylinePalette {
+  const base = hexToHSL(baseHex);
+
+  const primary: ColorSwatch = {
+    name: 'Primary',
+    hex: baseHex.toUpperCase(),
+    hsl: base,
+    usage: 'Main brand color, headers, key buttons',
+  };
+
+  const secondary: ColorSwatch = {
+    name: 'Secondary',
+    hex: makeHex(base, 30, -15, 10),
+    hsl: adjustHSL(base, 30, -15, 10),
+    usage: 'Supporting elements, secondary buttons',
+  };
+
+  const accent: ColorSwatch = {
+    name: 'Accent',
+    hex: makeHex(base, 180, -10, 5),
+    hsl: adjustHSL(base, 180, -10, 5),
+    usage: 'Highlights, interactive elements, links',
+  };
+
+  const background: ColorSwatch = {
+    name: 'Background',
+    hex: makeHex(base, 0, -60, 45),
+    hsl: adjustHSL(base, 0, -60, 45),
+    usage: 'Slide background',
+  };
+
+  const surface: ColorSwatch = {
+    name: 'Surface',
+    hex: makeHex(base, 0, -55, 40),
+    hsl: adjustHSL(base, 0, -55, 40),
+    usage: 'Cards, content blocks',
+  };
+
+  const textColor: ColorSwatch = {
+    name: 'Text',
+    hex: makeHex(base, 0, -40, -35),
+    hsl: adjustHSL(base, 0, -40, -35),
+    usage: 'Body text, headings',
+  };
+
+  const textLight: ColorSwatch = {
+    name: 'Text Light',
+    hex: makeHex(base, 0, -30, 0),
+    hsl: adjustHSL(base, 0, -30, 0),
+    usage: 'Secondary text, captions',
+  };
+
+  const navNext: ButtonStates = {
+    default: baseHex.toUpperCase(),
+    hover: makeHex(base, 0, 5, -8),
+    pressed: makeHex(base, 0, 5, -15),
+    disabled: makeHex(base, 0, -40, 25),
+  };
+
+  const navPrev: ButtonStates = {
+    default: makeHex(base, 0, -30, 20),
+    hover: makeHex(base, 0, -20, 10),
+    pressed: makeHex(base, 0, -15, 5),
+    disabled: makeHex(base, 0, -50, 35),
+  };
+
+  const navSubmit: ButtonStates = {
+    default: makeHex(base, 120, 10, 0),
+    hover: makeHex(base, 120, 15, -8),
+    pressed: makeHex(base, 120, 15, -15),
+    disabled: makeHex(base, 120, -30, 25),
+  };
+
+  return {
+    primary,
+    secondary,
+    accent,
+    background,
+    surface,
+    text: textColor,
+    textLight,
+    navNext,
+    navPrev,
+    navSubmit,
+    progressBar: baseHex.toUpperCase(),
+    progressTrack: makeHex(base, 0, -50, 35),
+    highlight: makeHex(base, 45, 20, 10),
+  };
+}
+
+// WCAG contrast ratio calculation
+function luminance(rgb: RGB): number {
+  const [rs, gs, bs] = [rgb.r, rgb.g, rgb.b].map(c => {
+    c = c / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
+}
+
+export function contrastRatio(hex1: string, hex2: string): number {
+  const l1 = luminance(hexToRGB(hex1));
+  const l2 = luminance(hexToRGB(hex2));
+  const lighter = Math.max(l1, l2);
+  const darker = Math.min(l1, l2);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+export function wcagLevel(ratio: number): { level: string; pass: boolean } {
+  if (ratio >= 7) return { level: 'AAA', pass: true };
+  if (ratio >= 4.5) return { level: 'AA', pass: true };
+  if (ratio >= 3) return { level: 'AA Large', pass: true };
+  return { level: 'Fail', pass: false };
+}
