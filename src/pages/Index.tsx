@@ -35,6 +35,7 @@ const Index = () => {
   const [lockedColors, setLockedColors] = useState<Record<string, string>>({});
   const [highlightedPair, setHighlightedPair] = useState<string | null>(null);
   const [colorOverrides, setColorOverrides] = useState<Record<string, { fg?: string; bg?: string }>>({});
+  const [undoStack, setUndoStack] = useState<{ lockedColors: Record<string, string>; colorOverrides: Record<string, { fg?: string; bg?: string }> }[]>([]);
 
   const handleColorPairClick = (pairId: string) => {
     setHighlightedPair(prev => prev === pairId ? null : pairId);
