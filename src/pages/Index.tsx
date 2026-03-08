@@ -62,10 +62,26 @@ const Index = () => {
     'light-bg': { fg: 'textLight', bg: 'background' },
   };
 
+  const saveUndo = () => {
+    setUndoStack(prev => [...prev, { lockedColors: { ...lockedColors }, colorOverrides: { ...colorOverrides } }]);
+  };
+
+  const handleUndo = () => {
+    setUndoStack(prev => {
+      if (prev.length === 0) return prev;
+      const last = prev[prev.length - 1];
+      setLockedColors(last.lockedColors);
+      setColorOverrides(last.colorOverrides);
+      return prev.slice(0, -1);
+    });
+  };
+
   const handleApplyToPalette = (pairId: string) => {
     const override = colorOverrides[pairId];
     const mapping = PAIR_TO_SWATCH[pairId];
     if (!override || !mapping) return;
+
+    saveUndo();
 
     setLockedColors(prev => {
       const next = { ...prev };
@@ -74,7 +90,6 @@ const Index = () => {
       return next;
     });
 
-    // Clear this override since it's now applied
     setColorOverrides(prev => {
       const next = { ...prev };
       delete next[pairId];
@@ -83,6 +98,8 @@ const Index = () => {
   };
 
   const handleApplyAllToPalette = () => {
+    saveUndo();
+
     const newLocks = { ...lockedColors };
     for (const [pairId, override] of Object.entries(colorOverrides)) {
       const mapping = PAIR_TO_SWATCH[pairId];
