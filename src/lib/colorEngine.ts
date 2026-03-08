@@ -24,6 +24,24 @@ export interface ButtonStates {
   hover: string;
   pressed: string;
   disabled: string;
+  gradient?: GradientDef;
+  gradientHover?: GradientDef;
+  gradientPressed?: GradientDef;
+  gradientDisabled?: GradientDef;
+}
+
+export interface GradientDef {
+  from: string;
+  to: string;
+  angle: number;
+  css: string;
+}
+
+export interface GradientConfig {
+  enabled: boolean;
+  angle: number;
+  customFrom?: string;
+  customTo?: string;
 }
 
 export interface StorylinePalette {
