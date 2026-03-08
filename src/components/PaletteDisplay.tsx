@@ -71,6 +71,7 @@ interface PaletteDisplayProps {
   palette: StorylinePalette;
   lockedColors: Record<string, string>;
   onToggleLock: (key: SwatchKey, hex: string) => void;
+  onClearLocks?: () => void;
 }
 
 export function PaletteDisplay({ palette, lockedColors, onToggleLock }: PaletteDisplayProps) {
