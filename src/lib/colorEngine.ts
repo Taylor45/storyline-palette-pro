@@ -271,3 +271,43 @@ export function wcagLevel(ratio: number): { level: string; pass: boolean } {
   if (ratio >= 3) return { level: 'AA Large', pass: true };
   return { level: 'Fail', pass: false };
 }
+
+// Purpose-based button color presets (hue shifts relative to base)
+const BUTTON_PURPOSE_PRESETS: Record<string, { hShift: number; sShift: number; lShift: number }> = {
+  'primary': { hShift: 0, sShift: 0, lShift: 0 },
+  'secondary': { hShift: 30, sShift: -15, lShift: 10 },
+  'success': { hShift: 120, sShift: 10, lShift: 0 },
+  'danger': { hShift: 0, sShift: 30, lShift: -5 },
+  'warning': { hShift: 45, sShift: 20, lShift: 5 },
+  'info': { hShift: 200, sShift: 5, lShift: 5 },
+  'link': { hShift: 210, sShift: 10, lShift: 10 },
+  'cta': { hShift: 150, sShift: 15, lShift: -5 },
+  'neutral': { hShift: 0, sShift: -40, lShift: 15 },
+};
+
+export function getButtonPurposes(): string[] {
+  return Object.keys(BUTTON_PURPOSE_PRESETS);
+}
+
+export function generateCustomButtonStates(
+  baseHex: string,
+  purpose: string,
+  darkMode: boolean
+): ButtonStates {
+  const base = hexToHSL(baseHex);
+  const preset = BUTTON_PURPOSE_PRESETS[purpose] || BUTTON_PURPOSE_PRESETS['primary'];
+
+  // For "danger", use absolute red hue
+  const defaultHsl = purpose === 'danger'
+    ? { h: 0, s: Math.min(100, base.s + preset.sShift), l: Math.max(0, Math.min(100, 45 + (darkMode ? 10 : 0))) }
+    : adjustHSL(base, preset.hShift, preset.sShift, darkMode ? preset.lShift + 10 : preset.lShift);
+
+  const defaultHex = hslToHex(defaultHsl);
+
+  return {
+    default: defaultHex,
+    hover: hslToHex(adjustHSL(defaultHsl, 0, 5, darkMode ? 5 : -8)),
+    pressed: hslToHex(adjustHSL(defaultHsl, 0, 5, darkMode ? -5 : -15)),
+    disabled: hslToHex(adjustHSL(defaultHsl, 0, -35, darkMode ? -10 : 25)),
+  };
+}
