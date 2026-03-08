@@ -182,6 +182,17 @@ const Index = () => {
         <div className="grid lg:grid-cols-2 gap-8">
           <section>
             <CoursePreview palette={palette} onColorClick={handleColorPairClick} highlightedPair={highlightedPair} />
+            <div className="mt-4">
+              <RefineWithAI
+                palette={palette}
+                baseColor={baseColor}
+                darkMode={darkMode}
+                onApplySuggestion={(colors) => {
+                  setLockedColors(prev => ({ ...prev, ...colors }));
+                }}
+              />
+            </div>
+          </section>
           </section>
           <div className="space-y-8">
             <section>
