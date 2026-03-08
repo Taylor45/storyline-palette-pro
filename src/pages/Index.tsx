@@ -8,6 +8,7 @@ import { CoursePreview } from '@/components/CoursePreview';
 import { ExportPanel } from '@/components/ExportPanel';
 import { GradientCustomizer } from '@/components/GradientCustomizer';
 import { UxTip } from '@/components/UxTip';
+import { RefineWithAI } from '@/components/RefineWithAI';
 import { Palette, Sun, Moon } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
