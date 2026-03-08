@@ -1,5 +1,10 @@
-import { StorylinePalette } from '@/lib/colorEngine';
+import { StorylinePalette, hexToHSL } from '@/lib/colorEngine';
 import { ChevronLeft, ChevronRight, Send } from 'lucide-react';
+
+function textColorFor(bgHex: string): string {
+  const { l } = hexToHSL(bgHex);
+  return l < 50 ? '#FFFFFF' : '#1a1a2e';
+}
 
 export function CoursePreview({ palette }: { palette: StorylinePalette }) {
   return (
@@ -63,7 +68,7 @@ export function CoursePreview({ palette }: { palette: StorylinePalette }) {
         <div className="px-6 py-4 flex items-center justify-between border-t" style={{ borderColor: palette.secondary.hex }}>
           <button
             className="px-4 py-2 rounded-md text-sm font-medium flex items-center gap-1"
-            style={{ backgroundColor: palette.navPrev.default, color: palette.text.hex }}
+            style={{ backgroundColor: palette.navPrev.default, color: textColorFor(palette.navPrev.default) }}
           >
             <ChevronLeft className="w-4 h-4" /> Previous
           </button>
