@@ -172,7 +172,7 @@ export function AccessibilityChecker({ palette, highlightedPair, onPairSelect, o
                     <TooltipTrigger asChild>
                       <X className="w-4 h-4 text-destructive cursor-help" />
                     </TooltipTrigger>
-                    <TooltipContent side="top" className="max-w-xs text-xs p-3 space-y-1">
+                    <TooltipContent side="top" className="max-w-xs text-xs p-3 space-y-1 shadow-lg shadow-black/20 border border-border">
                       <p className="font-semibold">Fails WCAG Requirements</p>
                       <p>Contrast ratio {ratio.toFixed(1)}:1 is below the minimum 3:1 threshold. Text will be difficult to read for users with visual impairments. Increase the difference between foreground and background colors.</p>
                     </TooltipContent>
