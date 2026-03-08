@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { generatePalette, GradientConfig } from '@/lib/colorEngine';
 import { ColorPicker } from '@/components/ColorPicker';
 import { PaletteDisplay } from '@/components/PaletteDisplay';
@@ -7,6 +7,7 @@ import { AccessibilityChecker } from '@/components/AccessibilityChecker';
 import { CoursePreview } from '@/components/CoursePreview';
 import { ExportPanel } from '@/components/ExportPanel';
 import { GradientCustomizer } from '@/components/GradientCustomizer';
+import { UxTip } from '@/components/UxTip';
 import { Palette, Sun, Moon } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
@@ -85,7 +86,10 @@ const Index = () => {
         </div>
       </main>
 
-      <footer className="border-t border-border py-6 mt-12">
+      {/* UX Tip */}
+      <UxTip />
+
+      <footer className="border-t border-border py-6">
         <p className="text-center text-xs text-muted-foreground">
           © {new Date().getFullYear()} Bruce Mabasa
         </p>
