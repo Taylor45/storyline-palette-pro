@@ -188,6 +188,7 @@ const Index = () => {
             palette={palette}
             lockedColors={lockedColors}
             onToggleLock={handleToggleLock}
+            onClearLocks={() => setLockedColors({})}
           />
         </section>
 
