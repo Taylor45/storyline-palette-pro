@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { generatePalette } from '@/lib/colorEngine';
+import { generatePalette, GradientConfig } from '@/lib/colorEngine';
 import { ColorPicker } from '@/components/ColorPicker';
 import { PaletteDisplay } from '@/components/PaletteDisplay';
 import { ButtonStatesDisplay } from '@/components/ButtonStatesDisplay';
 import { AccessibilityChecker } from '@/components/AccessibilityChecker';
 import { CoursePreview } from '@/components/CoursePreview';
 import { ExportPanel } from '@/components/ExportPanel';
+import { GradientCustomizer } from '@/components/GradientCustomizer';
 import { Palette, Sun, Moon } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
@@ -13,7 +14,12 @@ import { Label } from '@/components/ui/label';
 const Index = () => {
   const [baseColor, setBaseColor] = useState('#2563EB');
   const [darkMode, setDarkMode] = useState(false);
-  const palette = generatePalette(baseColor, darkMode);
+  const [gradientConfig, setGradientConfig] = useState<GradientConfig>({
+    enabled: false,
+    angle: 135,
+  });
+
+  const palette = generatePalette(baseColor, darkMode, gradientConfig);
 
   return (
     <div className="min-h-screen bg-background">
@@ -46,6 +52,11 @@ const Index = () => {
           <h2 className="text-lg font-display font-bold text-foreground mb-1">Choose Your Brand Color</h2>
           <p className="text-sm text-muted-foreground mb-4">Pick a primary color or enter a HEX code to generate your complete theme.</p>
           <ColorPicker color={baseColor} onChange={setBaseColor} />
+        </section>
+
+        {/* Gradient Options */}
+        <section>
+          <GradientCustomizer config={gradientConfig} onChange={setGradientConfig} />
         </section>
 
         {/* Palette */}
