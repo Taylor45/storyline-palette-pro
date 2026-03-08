@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { generatePalette, GradientConfig } from '@/lib/colorEngine';
 import { ColorPicker } from '@/components/ColorPicker';
 import { PaletteDisplay } from '@/components/PaletteDisplay';
