@@ -26,6 +26,8 @@ interface Props {
   onPairSelect?: (id: string | null) => void;
   onColorOverride?: (pairId: string, type: 'fg' | 'bg', color: string) => void;
   colorOverrides?: Record<string, { fg?: string; bg?: string }>;
+  onApplyToPalette?: (pairId: string) => void;
+  onApplyAll?: () => void;
 }
 
 function ColorSwatch({ color, onChange, label }: { color: string; onChange?: (c: string) => void; label: string }) {
@@ -53,7 +55,7 @@ function ColorSwatch({ color, onChange, label }: { color: string; onChange?: (c:
   );
 }
 
-export function AccessibilityChecker({ palette, highlightedPair, onPairSelect, onColorOverride, colorOverrides }: Props) {
+export function AccessibilityChecker({ palette, highlightedPair, onPairSelect, onColorOverride, colorOverrides, onApplyToPalette, onApplyAll }: Props) {
   const basePairs = getAccessibilityPairs(palette);
 
   // Apply overrides
@@ -64,6 +66,10 @@ export function AccessibilityChecker({ palette, highlightedPair, onPairSelect, o
   }));
 
   const hasOverrides = colorOverrides && Object.keys(colorOverrides).length > 0;
+  const passingOverrides = hasOverrides ? Object.entries(colorOverrides).filter(([id]) => {
+    const p = pairs.find(pair => pair.id === id);
+    return p && wcagLevel(contrastRatio(p.fg, p.bg)).pass;
+  }) : [];
 
   return (
     <div>
@@ -128,14 +134,34 @@ export function AccessibilityChecker({ palette, highlightedPair, onPairSelect, o
                 ) : (
                   <X className="w-4 h-4 text-destructive" />
                 )}
+                {isOverridden && result.pass && onApplyToPalette && (
+                  <button
+                    className="text-xs px-2 py-0.5 rounded-md font-medium transition-all hover:opacity-80"
+                    style={{ backgroundColor: pairs.find(pp => pp.id === p.id)?.bg, color: pairs.find(pp => pp.id === p.id)?.fg || '#fff' }}
+                    onClick={(e) => { e.stopPropagation(); onApplyToPalette(p.id); }}
+                    title="Apply this color to the main palette"
+                  >
+                    Apply
+                  </button>
+                )}
               </div>
             </div>
           );
         })}
       </div>
-      <p className="text-xs text-muted-foreground mt-2">
-        🎨 Click any color swatch to test alternative colors. {highlightedPair && '🔗 Synced with course preview.'}
-      </p>
+      <div className="flex items-center justify-between mt-2">
+        <p className="text-xs text-muted-foreground">
+          🎨 Click any color swatch to test alternative colors. {highlightedPair && '🔗 Synced with course preview.'}
+        </p>
+        {passingOverrides.length > 0 && onApplyAll && (
+          <button
+            className="text-xs font-medium px-3 py-1 rounded-md bg-success/10 text-success hover:bg-success/20 transition-colors"
+            onClick={onApplyAll}
+          >
+            Apply all ({passingOverrides.length})
+          </button>
+        )}
+      </div>
     </div>
   );
 }
