@@ -238,9 +238,9 @@ export function CoursePreview({ palette, onColorClick, highlightedPair }: Course
 
         {/* Slide Content */}
         <div className="min-h-[280px]">
-          {currentSlide === 0 && <Slide1 palette={palette} onSubmit={handleSubmit} />}
-          {currentSlide === 1 && <Slide2 palette={palette} onSubmit={handleSubmit} />}
-          {currentSlide === 2 && <Slide3 palette={palette} onSubmit={handleSubmit} />}
+          {currentSlide === 0 && <Slide1 palette={palette} onSubmit={handleSubmit} onColorClick={onColorClick} highlightedPair={highlightedPair} />}
+          {currentSlide === 1 && <Slide2 palette={palette} onSubmit={handleSubmit} onColorClick={onColorClick} highlightedPair={highlightedPair} />}
+          {currentSlide === 2 && <Slide3 palette={palette} onSubmit={handleSubmit} onColorClick={onColorClick} highlightedPair={highlightedPair} />}
         </div>
 
         {/* Slide indicators */}
