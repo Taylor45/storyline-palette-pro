@@ -85,7 +85,10 @@ const Index = () => {
         </div>
       </main>
 
-      <footer className="border-t border-border py-6 mt-12">
+      {/* UX Tip */}
+      <UxTip />
+
+      <footer className="border-t border-border py-6">
         <p className="text-center text-xs text-muted-foreground">
           © {new Date().getFullYear()} Bruce Mabasa
         </p>
