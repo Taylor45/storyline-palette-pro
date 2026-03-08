@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { generatePalette, GradientConfig } from '@/lib/colorEngine';
+import { generatePalette, GradientConfig, StorylinePalette, ColorSwatch } from '@/lib/colorEngine';
 import { ColorPicker } from '@/components/ColorPicker';
 import { PaletteDisplay } from '@/components/PaletteDisplay';
 import { ButtonStatesDisplay } from '@/components/ButtonStatesDisplay';
@@ -12,6 +12,19 @@ import { Palette, Sun, Moon } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 
+const SWATCH_KEYS = ['primary', 'secondary', 'accent', 'background', 'surface', 'text', 'textLight'] as const;
+export type SwatchKey = typeof SWATCH_KEYS[number];
+
+function applyLocks(palette: StorylinePalette, locks: Record<string, string>): StorylinePalette {
+  const result = { ...palette };
+  for (const key of SWATCH_KEYS) {
+    if (locks[key]) {
+      result[key] = { ...result[key], hex: locks[key] } as ColorSwatch;
+    }
+  }
+  return result;
+}
+
 const Index = () => {
   const [baseColor, setBaseColor] = useState('#2563EB');
   const [darkMode, setDarkMode] = useState(false);
@@ -19,8 +32,21 @@ const Index = () => {
     enabled: false,
     angle: 135,
   });
+  const [lockedColors, setLockedColors] = useState<Record<string, string>>({});
 
-  const palette = generatePalette(baseColor, darkMode, gradientConfig);
+  const rawPalette = generatePalette(baseColor, darkMode, gradientConfig);
+  const palette = applyLocks(rawPalette, lockedColors);
+
+  const handleToggleLock = (key: SwatchKey, hex: string) => {
+    setLockedColors(prev => {
+      if (prev[key]) {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      }
+      return { ...prev, [key]: hex };
+    });
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -62,7 +88,11 @@ const Index = () => {
 
         {/* Palette */}
         <section>
-          <PaletteDisplay palette={palette} />
+          <PaletteDisplay
+            palette={palette}
+            lockedColors={lockedColors}
+            onToggleLock={handleToggleLock}
+          />
         </section>
 
         {/* Button States */}
