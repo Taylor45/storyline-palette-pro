@@ -14,7 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      saved_palettes: {
+        Row: {
+          base_color: string
+          colors: Json
+          created_at: string
+          dark_mode: boolean
+          device_id: string
+          id: string
+          name: string
+        }
+        Insert: {
+          base_color: string
+          colors: Json
+          created_at?: string
+          dark_mode?: boolean
+          device_id: string
+          id?: string
+          name: string
+        }
+        Update: {
+          base_color?: string
+          colors?: Json
+          created_at?: string
+          dark_mode?: boolean
+          device_id?: string
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
