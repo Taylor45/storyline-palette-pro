@@ -7,6 +7,7 @@ import { AccessibilityChecker } from '@/components/AccessibilityChecker';
 import { CoursePreview } from '@/components/CoursePreview';
 import { ExportPanel } from '@/components/ExportPanel';
 import { GradientCustomizer } from '@/components/GradientCustomizer';
+import { UxTip } from '@/components/UxTip';
 import { Palette, Sun, Moon } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
