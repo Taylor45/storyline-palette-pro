@@ -1,9 +1,9 @@
 import { StorylinePalette, hexToHSL } from '@/lib/colorEngine';
 import { ChevronLeft, ChevronRight, Send } from 'lucide-react';
 
-function textColorFor(bgHex: string): string {
-  const { l } = hexToHSL(bgHex);
-  return l < 50 ? '#FFFFFF' : '#1a1a2e';
+function btnStyle(states: { default: string; gradient?: { css: string } }, forceWhite = true) {
+  const bg = states.gradient ? states.gradient.css : states.default;
+  return { background: bg, color: forceWhite ? '#fff' : undefined };
 }
 
 export function CoursePreview({ palette }: { palette: StorylinePalette }) {
@@ -68,19 +68,19 @@ export function CoursePreview({ palette }: { palette: StorylinePalette }) {
         <div className="px-6 py-4 flex items-center justify-between border-t" style={{ borderColor: palette.secondary.hex }}>
           <button
             className="px-4 py-2 rounded-md text-sm font-medium flex items-center gap-1"
-            style={{ backgroundColor: palette.navPrev.default, color: '#fff' }}
+            style={btnStyle(palette.navPrev)}
           >
             <ChevronLeft className="w-4 h-4" /> Previous
           </button>
           <button
             className="px-4 py-2 rounded-md text-sm font-medium flex items-center gap-1"
-            style={{ backgroundColor: palette.navSubmit.default, color: '#fff' }}
+            style={btnStyle(palette.navSubmit)}
           >
             <Send className="w-3.5 h-3.5" /> Submit
           </button>
           <button
             className="px-4 py-2 rounded-md text-sm font-medium flex items-center gap-1"
-            style={{ backgroundColor: palette.navNext.default, color: '#fff' }}
+            style={btnStyle(palette.navNext)}
           >
             Next <ChevronRight className="w-4 h-4" />
           </button>
