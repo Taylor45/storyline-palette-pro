@@ -158,7 +158,7 @@ export function AccessibilityChecker({ palette, highlightedPair, onPairSelect, o
                       <TooltipTrigger asChild>
                         <Check className="w-4 h-4 text-success cursor-help" />
                       </TooltipTrigger>
-                      <TooltipContent side="top" className="max-w-xs text-xs p-3 space-y-1">
+                      <TooltipContent side="top" className="max-w-xs text-xs p-3 space-y-1 shadow-lg shadow-black/20 border border-border">
                         <p className="font-semibold">{result.level === 'AAA' ? 'AAA — Excellent' : 'AA — Good'}</p>
                         <p>{result.level === 'AAA'
                           ? `Contrast ratio ${ratio.toFixed(1)}:1 exceeds the highest WCAG 2.1 standard (7:1). Excellent readability for all users including those with low vision.`
