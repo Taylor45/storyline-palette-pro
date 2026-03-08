@@ -10,7 +10,7 @@ import { GradientCustomizer } from '@/components/GradientCustomizer';
 import { UxTip } from '@/components/UxTip';
 import { RefineWithAI } from '@/components/RefineWithAI';
 import { SavedPalettes } from '@/components/SavedPalettes';
-import { Palette, Sun, Moon } from 'lucide-react';
+import { Palette, Sun, Moon, RotateCcw } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 
