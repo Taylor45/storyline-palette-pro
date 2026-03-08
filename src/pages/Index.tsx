@@ -184,7 +184,7 @@ const Index = () => {
           </section>
           <div className="space-y-8">
             <section>
-              <AccessibilityChecker palette={palette} highlightedPair={highlightedPair} onPairSelect={handleColorPairClick} onColorOverride={handleColorOverride} colorOverrides={colorOverrides} onApplyToPalette={handleApplyToPalette} onApplyAll={handleApplyAllToPalette} />
+              <AccessibilityChecker palette={palette} highlightedPair={highlightedPair} onPairSelect={handleColorPairClick} onColorOverride={handleColorOverride} colorOverrides={colorOverrides} onApplyToPalette={handleApplyToPalette} onApplyAll={handleApplyAllToPalette} onUndo={undoStack.length > 0 ? handleUndo : undefined} />
             </section>
             <section>
               <ExportPanel palette={palette} />
