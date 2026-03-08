@@ -26,8 +26,8 @@ function applyLocks(palette: StorylinePalette, locks: Record<string, string>): S
 }
 
 const Index = () => {
-  const [baseColor, setBaseColor] = useState('#2563EB');
-  const [darkMode, setDarkMode] = useState(false);
+  const [baseColor, setBaseColor] = useState('#06A5DB');
+  const [darkMode, setDarkMode] = useState(true);
   const [gradientConfig, setGradientConfig] = useState<GradientConfig>({
     enabled: false,
     angle: 135,
