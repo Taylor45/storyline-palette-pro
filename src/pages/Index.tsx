@@ -33,6 +33,11 @@ const Index = () => {
     angle: 135,
   });
   const [lockedColors, setLockedColors] = useState<Record<string, string>>({});
+  const [highlightedPair, setHighlightedPair] = useState<string | null>(null);
+
+  const handleColorPairClick = (pairId: string) => {
+    setHighlightedPair(prev => prev === pairId ? null : pairId);
+  };
 
   const rawPalette = generatePalette(baseColor, darkMode, gradientConfig);
   const palette = applyLocks(rawPalette, lockedColors);
@@ -103,11 +108,11 @@ const Index = () => {
         {/* Two Column: Preview + Accessibility */}
         <div className="grid lg:grid-cols-2 gap-8">
           <section>
-            <CoursePreview palette={palette} />
+            <CoursePreview palette={palette} onColorClick={handleColorPairClick} highlightedPair={highlightedPair} />
           </section>
           <div className="space-y-8">
             <section>
-              <AccessibilityChecker palette={palette} />
+              <AccessibilityChecker palette={palette} highlightedPair={highlightedPair} onPairSelect={handleColorPairClick} />
             </section>
             <section>
               <ExportPanel palette={palette} />

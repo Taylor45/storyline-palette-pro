@@ -25,6 +25,8 @@ function btnStyle(
 interface SlideProps {
   palette: StorylinePalette;
   onSubmit: () => void;
+  onColorClick?: (pairId: string) => void;
+  highlightedPair?: string | null;
 }
 
 // Slide 1: Content with Key Concept card
@@ -160,7 +162,13 @@ function SubmitModal({ palette, onClose }: { palette: StorylinePalette; onClose:
   );
 }
 
-export function CoursePreview({ palette }: { palette: StorylinePalette }) {
+interface CoursePreviewProps {
+  palette: StorylinePalette;
+  onColorClick?: (pairId: string) => void;
+  highlightedPair?: string | null;
+}
+
+export function CoursePreview({ palette, onColorClick, highlightedPair }: CoursePreviewProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [showSubmit, setShowSubmit] = useState(false);
   const [hoveredBtn, setHoveredBtn] = useState<string | null>(null);
@@ -200,7 +208,15 @@ export function CoursePreview({ palette }: { palette: StorylinePalette }) {
         {showSubmit && <SubmitModal palette={palette} onClose={() => setShowSubmit(false)} />}
 
         {/* Header */}
-        <div className="px-6 py-4 flex items-center justify-between" style={{ backgroundColor: palette.primary.hex }}>
+        <div
+          className="px-6 py-4 flex items-center justify-between cursor-pointer transition-all hover:opacity-90"
+          style={{
+            backgroundColor: palette.primary.hex,
+            ...(highlightedPair === 'white-primary' ? { outline: '2px solid', outlineColor: palette.accent.hex, outlineOffset: '-2px' } : {}),
+          }}
+          onClick={() => onColorClick?.('white-primary')}
+          title="Click to check: Light Text on Primary"
+        >
           <span className="text-sm font-semibold" style={{ color: '#FFFFFF' }}>
             Module 1: {slideNames[currentSlide]}
           </span>
@@ -222,9 +238,9 @@ export function CoursePreview({ palette }: { palette: StorylinePalette }) {
 
         {/* Slide Content */}
         <div className="min-h-[280px]">
-          {currentSlide === 0 && <Slide1 palette={palette} onSubmit={handleSubmit} />}
-          {currentSlide === 1 && <Slide2 palette={palette} onSubmit={handleSubmit} />}
-          {currentSlide === 2 && <Slide3 palette={palette} onSubmit={handleSubmit} />}
+          {currentSlide === 0 && <Slide1 palette={palette} onSubmit={handleSubmit} onColorClick={onColorClick} highlightedPair={highlightedPair} />}
+          {currentSlide === 1 && <Slide2 palette={palette} onSubmit={handleSubmit} onColorClick={onColorClick} highlightedPair={highlightedPair} />}
+          {currentSlide === 2 && <Slide3 palette={palette} onSubmit={handleSubmit} onColorClick={onColorClick} highlightedPair={highlightedPair} />}
         </div>
 
         {/* Slide indicators */}
