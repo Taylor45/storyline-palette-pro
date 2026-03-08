@@ -71,9 +71,10 @@ interface PaletteDisplayProps {
   palette: StorylinePalette;
   lockedColors: Record<string, string>;
   onToggleLock: (key: SwatchKey, hex: string) => void;
+  onClearLocks?: () => void;
 }
 
-export function PaletteDisplay({ palette, lockedColors, onToggleLock }: PaletteDisplayProps) {
+export function PaletteDisplay({ palette, lockedColors, onToggleLock, onClearLocks }: PaletteDisplayProps) {
   const swatches: { key: SwatchKey; swatch: ColorSwatch }[] = SWATCH_KEYS.map(key => ({
     key,
     swatch: palette[key],
@@ -86,9 +87,19 @@ export function PaletteDisplay({ palette, lockedColors, onToggleLock }: PaletteD
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-lg font-display font-bold text-foreground">Generated Palette</h2>
         {lockedCount > 0 && (
-          <span className="text-xs text-muted-foreground flex items-center gap-1">
-            <Lock className="w-3 h-3" /> {lockedCount} locked
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-muted-foreground flex items-center gap-1">
+              <Lock className="w-3 h-3" /> {lockedCount} locked
+            </span>
+            {onClearLocks && (
+              <button
+                onClick={onClearLocks}
+                className="text-xs text-muted-foreground hover:text-foreground underline transition-colors"
+              >
+                Clear all
+              </button>
+            )}
+          </div>
         )}
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">

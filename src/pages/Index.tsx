@@ -10,7 +10,7 @@ import { GradientCustomizer } from '@/components/GradientCustomizer';
 import { UxTip } from '@/components/UxTip';
 import { RefineWithAI } from '@/components/RefineWithAI';
 import { SavedPalettes } from '@/components/SavedPalettes';
-import { Palette, Sun, Moon } from 'lucide-react';
+import { Palette, Sun, Moon, RotateCcw } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 
@@ -141,13 +141,30 @@ const Index = () => {
               <p className="text-sm text-muted-foreground">Generate complete eLearning color systems from a single brand color</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <Sun className="w-4 h-4 text-muted-foreground" />
-            <Switch checked={darkMode} onCheckedChange={setDarkMode} />
-            <Moon className="w-4 h-4 text-muted-foreground" />
-            <Label className="text-sm text-muted-foreground ml-1 hidden sm:inline">
-              {darkMode ? 'Dark Slides' : 'Light Slides'}
-            </Label>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => {
+                setBaseColor('#06A5DB');
+                setDarkMode(true);
+                setGradientConfig({ enabled: false, angle: 135 });
+                setLockedColors({});
+                setColorOverrides({});
+                setUndoStack([]);
+                setHighlightedPair(null);
+              }}
+              className="text-xs px-3 py-1.5 rounded-md border border-border text-muted-foreground hover:bg-muted hover:text-foreground transition-colors flex items-center gap-1"
+              title="Reset everything to defaults"
+            >
+              <RotateCcw className="w-3 h-3" /> Reset
+            </button>
+            <div className="flex items-center gap-2">
+              <Sun className="w-4 h-4 text-muted-foreground" />
+              <Switch checked={darkMode} onCheckedChange={setDarkMode} />
+              <Moon className="w-4 h-4 text-muted-foreground" />
+              <Label className="text-sm text-muted-foreground ml-1 hidden sm:inline">
+                {darkMode ? 'Dark Slides' : 'Light Slides'}
+              </Label>
+            </div>
           </div>
         </div>
       </header>
@@ -171,6 +188,7 @@ const Index = () => {
             palette={palette}
             lockedColors={lockedColors}
             onToggleLock={handleToggleLock}
+            onClearLocks={() => setLockedColors({})}
           />
         </section>
 
