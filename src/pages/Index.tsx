@@ -51,6 +51,48 @@ const Index = () => {
     }));
   };
 
+  // Map accessibility pair colors back to palette swatch keys
+  const PAIR_TO_SWATCH: Record<string, { fg?: SwatchKey; bg?: SwatchKey }> = {
+    'text-bg': { fg: 'text', bg: 'background' },
+    'text-surface': { fg: 'text', bg: 'surface' },
+    'white-primary': { bg: 'primary' },
+    'white-secondary': { bg: 'secondary' },
+    'white-accent': { bg: 'accent' },
+    'light-bg': { fg: 'textLight', bg: 'background' },
+  };
+
+  const handleApplyToPalette = (pairId: string) => {
+    const override = colorOverrides[pairId];
+    const mapping = PAIR_TO_SWATCH[pairId];
+    if (!override || !mapping) return;
+
+    setLockedColors(prev => {
+      const next = { ...prev };
+      if (override.fg && mapping.fg) next[mapping.fg] = override.fg;
+      if (override.bg && mapping.bg) next[mapping.bg] = override.bg;
+      return next;
+    });
+
+    // Clear this override since it's now applied
+    setColorOverrides(prev => {
+      const next = { ...prev };
+      delete next[pairId];
+      return next;
+    });
+  };
+
+  const handleApplyAllToPalette = () => {
+    const newLocks = { ...lockedColors };
+    for (const [pairId, override] of Object.entries(colorOverrides)) {
+      const mapping = PAIR_TO_SWATCH[pairId];
+      if (!mapping) continue;
+      if (override.fg && mapping.fg) newLocks[mapping.fg] = override.fg;
+      if (override.bg && mapping.bg) newLocks[mapping.bg] = override.bg;
+    }
+    setLockedColors(newLocks);
+    setColorOverrides({});
+  };
+
   const rawPalette = generatePalette(baseColor, darkMode, gradientConfig);
   const palette = applyLocks(rawPalette, lockedColors);
 
