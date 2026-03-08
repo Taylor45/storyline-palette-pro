@@ -89,8 +89,8 @@ const Index = () => {
         <p className="text-center text-xs text-muted-foreground mb-1">
           © {new Date().getFullYear()} Bruce Mabasa
         </p>
-        <p className="text-left text-xs text-muted-foreground px-4 max-w-6xl mx-auto">
-          Storyline Color Theme Generator — Designed for eLearning professionals
+        <p className="text-center text-xs text-muted-foreground">
+          © {new Date().getFullYear()} Bruce Mabasa
         </p>
       </footer>
     </div>
