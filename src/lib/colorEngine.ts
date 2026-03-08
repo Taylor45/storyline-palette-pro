@@ -191,7 +191,7 @@ export function generatePalette(baseHex: string, darkMode = false, gradientConfi
 
   const textLight: ColorSwatch = darkMode
     ? { name: 'Text Light', hex: makeHex(base, 0, -40, 25), hsl: adjustHSL(base, 0, -40, 25), usage: 'Secondary text, captions' }
-    : { name: 'Text Light', hex: makeHex(base, 0, -30, 0), hsl: adjustHSL(base, 0, -30, 0), usage: 'Secondary text, captions' };
+    : { name: 'Text Light', hex: '#1A1A1A', hsl: { h: 0, s: 0, l: 10 }, usage: 'Secondary text, captions' };
 
   const navNext: ButtonStates = {
     default: darkMode ? makeHex(base, 0, 0, 10) : baseHex.toUpperCase(),
