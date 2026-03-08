@@ -187,7 +187,7 @@ export function generatePalette(baseHex: string, darkMode = false, gradientConfi
 
   const textColor: ColorSwatch = darkMode
     ? { name: 'Text', hex: '#FFFFFF', hsl: { h: 0, s: 0, l: 100 }, usage: 'Body text, headings' }
-    : { name: 'Text', hex: makeHex(base, 0, -40, -35), hsl: adjustHSL(base, 0, -40, -35), usage: 'Body text, headings' };
+    : { name: 'Text', hex: '#1A1A1A', hsl: { h: 0, s: 0, l: 10 }, usage: 'Body text, headings' };
 
   const textLight: ColorSwatch = darkMode
     ? { name: 'Text Light', hex: '#FFFFFF', hsl: { h: 0, s: 0, l: 100 }, usage: 'Secondary text, captions' }
