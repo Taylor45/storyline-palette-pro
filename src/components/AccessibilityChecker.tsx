@@ -149,9 +149,19 @@ export function AccessibilityChecker({ palette, highlightedPair, onPairSelect, o
           );
         })}
       </div>
-      <p className="text-xs text-muted-foreground mt-2">
-        🎨 Click any color swatch to test alternative colors. {highlightedPair && '🔗 Synced with course preview.'}
-      </p>
+      <div className="flex items-center justify-between mt-2">
+        <p className="text-xs text-muted-foreground">
+          🎨 Click any color swatch to test alternative colors. {highlightedPair && '🔗 Synced with course preview.'}
+        </p>
+        {passingOverrides.length > 0 && onApplyAll && (
+          <button
+            className="text-xs font-medium px-3 py-1 rounded-md bg-success/10 text-success hover:bg-success/20 transition-colors"
+            onClick={onApplyAll}
+          >
+            Apply all ({passingOverrides.length})
+          </button>
+        )}
+      </div>
     </div>
   );
 }
