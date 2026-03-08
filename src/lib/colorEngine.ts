@@ -107,77 +107,65 @@ function makeHex(base: HSL, hShift: number, sShift: number, lShift: number): str
   return hslToHex(adjustHSL(base, hShift, sShift, lShift));
 }
 
-export function generatePalette(baseHex: string): StorylinePalette {
+export function generatePalette(baseHex: string, darkMode = false): StorylinePalette {
   const base = hexToHSL(baseHex);
 
   const primary: ColorSwatch = {
     name: 'Primary',
-    hex: baseHex.toUpperCase(),
-    hsl: base,
+    hex: darkMode ? makeHex(base, 0, 0, 10) : baseHex.toUpperCase(),
+    hsl: darkMode ? adjustHSL(base, 0, 0, 10) : base,
     usage: 'Main brand color, headers, key buttons',
   };
 
   const secondary: ColorSwatch = {
     name: 'Secondary',
-    hex: makeHex(base, 30, -15, 10),
-    hsl: adjustHSL(base, 30, -15, 10),
+    hex: darkMode ? makeHex(base, 30, -15, -20) : makeHex(base, 30, -15, 10),
+    hsl: darkMode ? adjustHSL(base, 30, -15, -20) : adjustHSL(base, 30, -15, 10),
     usage: 'Supporting elements, secondary buttons',
   };
 
   const accent: ColorSwatch = {
     name: 'Accent',
-    hex: makeHex(base, 180, -10, 5),
-    hsl: adjustHSL(base, 180, -10, 5),
+    hex: darkMode ? makeHex(base, 180, -5, 15) : makeHex(base, 180, -10, 5),
+    hsl: darkMode ? adjustHSL(base, 180, -5, 15) : adjustHSL(base, 180, -10, 5),
     usage: 'Highlights, interactive elements, links',
   };
 
-  const background: ColorSwatch = {
-    name: 'Background',
-    hex: makeHex(base, 0, -60, 45),
-    hsl: adjustHSL(base, 0, -60, 45),
-    usage: 'Slide background',
-  };
+  const background: ColorSwatch = darkMode
+    ? { name: 'Background', hex: makeHex(base, 0, -50, -35), hsl: adjustHSL(base, 0, -50, -35), usage: 'Slide background' }
+    : { name: 'Background', hex: makeHex(base, 0, -60, 45), hsl: adjustHSL(base, 0, -60, 45), usage: 'Slide background' };
 
-  const surface: ColorSwatch = {
-    name: 'Surface',
-    hex: makeHex(base, 0, -55, 40),
-    hsl: adjustHSL(base, 0, -55, 40),
-    usage: 'Cards, content blocks',
-  };
+  const surface: ColorSwatch = darkMode
+    ? { name: 'Surface', hex: makeHex(base, 0, -45, -28), hsl: adjustHSL(base, 0, -45, -28), usage: 'Cards, content blocks' }
+    : { name: 'Surface', hex: makeHex(base, 0, -55, 40), hsl: adjustHSL(base, 0, -55, 40), usage: 'Cards, content blocks' };
 
-  const textColor: ColorSwatch = {
-    name: 'Text',
-    hex: makeHex(base, 0, -40, -35),
-    hsl: adjustHSL(base, 0, -40, -35),
-    usage: 'Body text, headings',
-  };
+  const textColor: ColorSwatch = darkMode
+    ? { name: 'Text', hex: makeHex(base, 0, -50, 45), hsl: adjustHSL(base, 0, -50, 45), usage: 'Body text, headings' }
+    : { name: 'Text', hex: makeHex(base, 0, -40, -35), hsl: adjustHSL(base, 0, -40, -35), usage: 'Body text, headings' };
 
-  const textLight: ColorSwatch = {
-    name: 'Text Light',
-    hex: makeHex(base, 0, -30, 0),
-    hsl: adjustHSL(base, 0, -30, 0),
-    usage: 'Secondary text, captions',
-  };
+  const textLight: ColorSwatch = darkMode
+    ? { name: 'Text Light', hex: makeHex(base, 0, -40, 25), hsl: adjustHSL(base, 0, -40, 25), usage: 'Secondary text, captions' }
+    : { name: 'Text Light', hex: makeHex(base, 0, -30, 0), hsl: adjustHSL(base, 0, -30, 0), usage: 'Secondary text, captions' };
 
   const navNext: ButtonStates = {
-    default: baseHex.toUpperCase(),
-    hover: makeHex(base, 0, 5, -8),
-    pressed: makeHex(base, 0, 5, -15),
-    disabled: makeHex(base, 0, -40, 25),
+    default: darkMode ? makeHex(base, 0, 0, 10) : baseHex.toUpperCase(),
+    hover: makeHex(base, 0, 5, darkMode ? 2 : -8),
+    pressed: makeHex(base, 0, 5, darkMode ? -5 : -15),
+    disabled: makeHex(base, 0, -40, darkMode ? -15 : 25),
   };
 
   const navPrev: ButtonStates = {
-    default: makeHex(base, 0, -30, 20),
-    hover: makeHex(base, 0, -20, 10),
-    pressed: makeHex(base, 0, -15, 5),
-    disabled: makeHex(base, 0, -50, 35),
+    default: darkMode ? makeHex(base, 0, -30, -20) : makeHex(base, 0, -30, 20),
+    hover: darkMode ? makeHex(base, 0, -20, -12) : makeHex(base, 0, -20, 10),
+    pressed: darkMode ? makeHex(base, 0, -15, -18) : makeHex(base, 0, -15, 5),
+    disabled: darkMode ? makeHex(base, 0, -50, -25) : makeHex(base, 0, -50, 35),
   };
 
   const navSubmit: ButtonStates = {
-    default: makeHex(base, 120, 10, 0),
-    hover: makeHex(base, 120, 15, -8),
-    pressed: makeHex(base, 120, 15, -15),
-    disabled: makeHex(base, 120, -30, 25),
+    default: makeHex(base, 120, 10, darkMode ? 5 : 0),
+    hover: makeHex(base, 120, 15, darkMode ? -2 : -8),
+    pressed: makeHex(base, 120, 15, darkMode ? -10 : -15),
+    disabled: makeHex(base, 120, -30, darkMode ? -10 : 25),
   };
 
   return {
@@ -191,9 +179,9 @@ export function generatePalette(baseHex: string): StorylinePalette {
     navNext,
     navPrev,
     navSubmit,
-    progressBar: baseHex.toUpperCase(),
-    progressTrack: makeHex(base, 0, -50, 35),
-    highlight: makeHex(base, 45, 20, 10),
+    progressBar: darkMode ? makeHex(base, 0, 0, 10) : baseHex.toUpperCase(),
+    progressTrack: darkMode ? makeHex(base, 0, -40, -20) : makeHex(base, 0, -50, 35),
+    highlight: makeHex(base, 45, 20, darkMode ? 15 : 10),
   };
 }
 
