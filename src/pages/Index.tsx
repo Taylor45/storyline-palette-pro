@@ -108,7 +108,7 @@ const Index = () => {
         {/* Two Column: Preview + Accessibility */}
         <div className="grid lg:grid-cols-2 gap-8">
           <section>
-            <CoursePreview palette={palette} />
+            <CoursePreview palette={palette} onColorClick={handleColorPairClick} highlightedPair={highlightedPair} />
           </section>
           <div className="space-y-8">
             <section>
