@@ -68,7 +68,7 @@ export function CoursePreview({ palette }: { palette: StorylinePalette }) {
         <div className="px-6 py-4 flex items-center justify-between border-t" style={{ borderColor: palette.secondary.hex }}>
           <button
             className="px-4 py-2 rounded-md text-sm font-medium flex items-center gap-1"
-            style={{ backgroundColor: palette.navPrev.default, color: textColorFor(palette.navPrev.default) }}
+            style={{ backgroundColor: palette.navPrev.default, color: '#fff' }}
           >
             <ChevronLeft className="w-4 h-4" /> Previous
           </button>
