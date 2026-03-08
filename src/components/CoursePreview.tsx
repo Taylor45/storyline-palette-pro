@@ -25,6 +25,8 @@ function btnStyle(
 interface SlideProps {
   palette: StorylinePalette;
   onSubmit: () => void;
+  onColorClick?: (pairId: string) => void;
+  highlightedPair?: string | null;
 }
 
 // Slide 1: Content with Key Concept card
