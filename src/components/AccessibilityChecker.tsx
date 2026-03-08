@@ -26,6 +26,8 @@ interface Props {
   onPairSelect?: (id: string | null) => void;
   onColorOverride?: (pairId: string, type: 'fg' | 'bg', color: string) => void;
   colorOverrides?: Record<string, { fg?: string; bg?: string }>;
+  onApplyToPalette?: (pairId: string) => void;
+  onApplyAll?: () => void;
 }
 
 function ColorSwatch({ color, onChange, label }: { color: string; onChange?: (c: string) => void; label: string }) {
